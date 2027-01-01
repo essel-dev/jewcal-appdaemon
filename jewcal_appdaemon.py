@@ -7,6 +7,8 @@ from typing import Any
 from appdaemon.plugins.hass.hassapi import Hass  # pylint: disable=E0401
 from jewcal import JewCal, Location
 
+__version__ = '0.1.0'
+
 
 class JewcalAppDaemon(Hass):  # pylint: disable=too-many-instance-attributes
     """Jewcal App."""
@@ -14,7 +16,7 @@ class JewcalAppDaemon(Hass):  # pylint: disable=too-many-instance-attributes
     def initialize(self):
         """Set sensors and event listeners."""
         jewcal_version = version('jewcal')
-        self.log(f'Using jewcal {jewcal_version}')
+        self.log(f'Using jewcal-appdaemon {__version__} (jewcal {jewcal_version})')
 
         # jewcal entities
         self.version = self.get_entity('sensor.jewcal_version')
@@ -23,6 +25,7 @@ class JewcalAppDaemon(Hass):  # pylint: disable=too-many-instance-attributes
             attributes={
                 'friendly_name': 'JewCal Version',
                 'icon': 'mdi:tag',
+                'app_version': __version__,
             },
             replace=True,
         )
