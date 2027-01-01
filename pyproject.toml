@@ -1,0 +1,75 @@
+[project]
+name = 'jewcal-appdaemon'
+version = '0.1.0'
+description = 'Home Assistant AppDaemon app for the Jewish (Hebrew) calendar, Shabbos, Yom Tov, Issur Melacha, and Zmanim.'
+readme = 'README.md'
+license = {file = 'LICENSE'}
+requires-python = '>=3.13'
+dependencies = [
+  'appdaemon',
+  'jewcal>=1.4.0',
+]
+
+[project.urls]
+'Homepage' = 'https://github.com/essel-dev/jewcal-appdaemon'
+'Bug Tracker' = 'https://github.com/essel-dev/jewcal-appdaemon/issues'
+
+[dependency-groups]
+dev = [
+  'ruff',
+  'tox',
+  'ty',
+]
+
+[tool.tox]
+legacy_tox_ini = """
+  [tox]
+  envlist =
+    ruff-format
+    ruff-lint
+    typing
+    py
+  skipsdist = True
+
+  [testenv]
+  deps =
+    appdaemon
+    jewcal
+    coverage
+  commands =
+    coverage run -m unittest discover -s tests
+    coverage report -m
+
+  [testenv:ruff-lint]
+  deps = ruff
+  commands = ruff check jewcal_appdaemon.py tests
+
+  [testenv:ruff-format]
+  deps = ruff
+  commands = ruff format --check jewcal_appdaemon.py tests
+
+  [testenv:typing]
+  deps =
+    ty
+    appdaemon
+    jewcal
+  commands = ty check jewcal_appdaemon.py tests
+"""
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+  'E',
+  'F',
+  'I',
+  'UP',
+  'B',
+]
+ignore = [
+  'COM812',
+]
+
+[tool.ruff.format]
+quote-style = 'single'

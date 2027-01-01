@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  - push
+  - pull_request
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.13']
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Test with tox
+      run: uvx --with tox-uv tox
+
+  tests-pass:
+    if: always()
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+    - name: Verify all matrix jobs succeeded
+      if: needs.build.result != 'success'
+      run: exit 1
