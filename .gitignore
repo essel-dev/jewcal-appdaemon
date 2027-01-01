@@ -1,0 +1,12 @@
+.tox
+.env
+*.egg-info
+.coverage
+
+.python-version
+
+
+__pycache__
+.ruff_Cache
+.venv
+uv.lock
