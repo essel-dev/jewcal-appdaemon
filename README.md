@@ -99,6 +99,11 @@ sections:
         entities:
           - entity: sensor.jewcal_version
             secondary_info: last-changed
+          - entity: sensor.jewcal_version
+            secondary_info: last-changed
+            type: attribute
+            attribute: app_version
+            name: App Version
 ```
 
 </details>
@@ -152,7 +157,7 @@ cards:
       - type: conditional
         conditions:
           - entity: input_boolean.jewcal_issur_melacha_starts_plag
-            state: "on"
+            state: 'on'
         card:
           type: button
           entity: sensor.jewcal_plag_hamincha
@@ -161,7 +166,7 @@ cards:
       - type: conditional
         conditions:
           - entity: input_boolean.jewcal_issur_melacha_starts_plag
-            state: "off"
+            state: 'off'
         card:
           type: button
           entity: sensor.jewcal_candle_lighting
