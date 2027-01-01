@@ -19,6 +19,16 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 uv python install 3.13
 uv sync --upgrade
+pnpm update --interactive --latest --include-github-actions
+
+```
+
+#### Pre-commit
+
+```sh
+uvx pre-commit install
+uvx pre-commit autoupdate
+uvx pre-commit run --all-files
 ```
 
 ## Develop
@@ -56,7 +66,7 @@ uv run --no-sync appdaemon -c appdaemon
 To test a pre-release `jewcal` from TestPyPI (using `pyproject.toml` dependencies, so the IDE also sees it):
 
 ```sh
-uv sync --extra dev \
+uv sync \
   --prerelease=allow \
   --refresh-package jewcal \
   --upgrade-package jewcal \
@@ -70,7 +80,7 @@ uv run --no-sync appdaemon -c appdaemon
 Revert back to the production PyPI release when done:
 
 ```sh
-uv sync --extra dev --upgrade-package jewcal
+uv sync --upgrade-package jewcal
 ```
 
 Callbacks overview is available at http://127.0.0.1:5050/aui/index.html#/state?tab=callbacks
@@ -99,7 +109,7 @@ To test a branch before merging to `main`, replace `main` with the branch name i
 init_commands:
   - >-
     curl -fsSL https://raw.githubusercontent.com/essel-dev/jewcal-appdaemon/<branch>/jewcal_appdaemon.py
-    -o /config/apps/jewcal_appdaemon.py.tmp
-    && mv /config/apps/jewcal_appdaemon.py.tmp /config/apps/jewcal_appdaemon.py
+    -o /config/appdaemon/apps/jewcal_appdaemon.py.tmp
+    && mv /config/appdaemon/apps/jewcal_appdaemon.py.tmp /config/appdaemon/apps/jewcal_appdaemon.py
     || true
 ```

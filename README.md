@@ -194,8 +194,8 @@ python_packages:
 init_commands:
   - >-
     curl -fsSL https://raw.githubusercontent.com/essel-dev/jewcal-appdaemon/main/jewcal_appdaemon.py
-    -o /config/apps/jewcal_appdaemon.py.tmp
-    && mv /config/apps/jewcal_appdaemon.py.tmp /config/apps/jewcal_appdaemon.py
+    -o /config/appdaemon/apps/jewcal_appdaemon.py.tmp
+    && mv /config/appdaemon/apps/jewcal_appdaemon.py.tmp /config/appdaemon/apps/jewcal_appdaemon.py
     || true
 ```
 
